@@ -30,6 +30,14 @@ abstract class BaseController extends Controller
     // protected $session;
 
     /**
+     * Helper yang otomatis tersedia di semua controller & view:
+     *  form  -> csrf_field(), old()
+     *  url   -> base_url(), site_url()
+     *  akses -> adalah_admin(), adalah_super(), rupiah(), pengaturan(), dst.
+     */
+    protected $helpers = ['form', 'url', 'akses'];
+
+    /**
      * @param CLIRequest|IncomingRequest $request
      *
      * @return void
