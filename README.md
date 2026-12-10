@@ -1,69 +1,58 @@
-# CodeIgniter 4 Application Starter
+# Katalog Produk Kampus
 
-## What is CodeIgniter?
+Tugas UAS Pemrograman Web. Aplikasi katalog produk dengan manajemen hak akses
+(tamu, user, admin, dan Admin Kampus), dibuat dengan **CodeIgniter 4** dan **MySQL**.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Fitur
+- **Tamu:** melihat beranda, katalog, dan detail produk; mendaftar akun.
+- **User:** dashboard, profil (lihat, edit, ganti password, hapus akun), dan CRUD produk milik sendiri (termasuk upload gambar).
+- **Admin:** CRUD pengguna, semua produk, kategori, dan pengaturan website.
+- **Admin Kampus:** admin utama yang paten. Admin lain tidak dapat mengubah role, mengedit, atau menghapusnya.
+- Notifikasi untuk simpan, batal, hapus, dan error validasi.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Cara menjalankan
+Syarat: PHP 8.2+, Composer, MySQL (XAMPP).
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+1. Buat database kosong bernama `db_tugas4` di phpMyAdmin.
+2. Jalankan perintah berikut di folder proyek:
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+```
+composer install
+copy env .env
+php spark migrate
+php spark db:seed DatabaseSeeder
+php spark serve
+```
 
-## Installation & updates
+3. Buka http://localhost:8080
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+Bila perlu, sesuaikan pengaturan database di file `.env`
+(`database.default.database`, `username`, `password`).
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+## Akun demo
+| Akun | Email | Password |
+|---|---|---|
+| Admin Kampus | admin@kampus.test | admin123 |
+| Admin | budi@kampus.test | budi12345 |
+| Admin | dika@kampus.test | dika12345 |
+| User | siti@kampus.test | siti12345 |
 
-## Setup
+## Hak akses
+| Fitur | Tamu | User | Admin | Admin Kampus |
+|---|:-:|:-:|:-:|:-:|
+| Lihat beranda dan katalog | ✓ | ✓ | ✓ | ✓ |
+| Register / login | ✓ | | | |
+| Dashboard dan profil | | ✓ | ✓ | ✓ |
+| CRUD produk sendiri | | ✓ | ✓ | ✓ |
+| CRUD semua produk dan kategori | | | ✓ | ✓ |
+| CRUD akun user | | | ✓ | ✓ |
+| Ubah role dan kelola akun admin | | | | ✓ |
+| Pengaturan website | | | ✓ | ✓ |
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## Perlindungan Admin Kampus
+Akun dengan kolom `users.is_super = 1` dilindungi di beberapa lapis:
+tampilan (tombol disembunyikan), controller (`Admin\Pengguna::tolak`),
+model (`UserModel` menolak penurunan role dan penghapusan), dan
+`is_super` tidak ada di `$allowedFields` sehingga tidak bisa diisi dari form.
 
-## Important Change with index.php
-
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
-
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
-
-**Please** read the user guide for a better explanation of how CI4 works!
-
-## Repository Management
-
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
-
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+Detail lengkap ada di [PANDUAN.md](PANDUAN.md).
