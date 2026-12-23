@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= $this->renderSection('judul') ?> - <?= esc(pengaturan('nama_situs', 'Katalog Produk')) ?></title>
+<title><?= $this->renderSection('judul') ?> - <?= esc(pengaturan('nama_situs', 'Merch Kampus')) ?></title>
 <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
 </head>
 <body>
@@ -16,7 +16,7 @@ $menu = static function (string $path, string $label, bool $persis = false) use 
 ?>
 <div class="app">
     <aside class="sisi" id="sisi">
-        <a class="merek" href="<?= base_url() ?>"><?= esc(pengaturan('nama_situs', 'Katalog Produk')) ?></a>
+        <a class="merek" href="<?= base_url() ?>"><?= esc(pengaturan('nama_situs', 'Merch Kampus')) ?></a>
 
         <?= $menu('dashboard', 'Dashboard', true) ?>
         <?= $menu('profil', 'Profil Saya') ?>
@@ -27,12 +27,17 @@ $menu = static function (string $path, string $label, bool $persis = false) use 
             <?= $menu('admin/pengguna', 'Kelola Pengguna') ?>
             <?= $menu('admin/produk', 'Kelola Semua Produk') ?>
             <?= $menu('admin/kategori', 'Kategori') ?>
-            <?= $menu('admin/pengaturan', 'Pengaturan Website') ?>
+            <?= $menu('admin/galeri', 'Galeri Foto') ?>
+            <?php if (adalah_super()): ?>
+                <?= $menu('admin/pengaturan', 'Pengaturan Website') ?>
+            <?php endif; ?>
         <?php endif; ?>
 
         <div class="judul-grup">Website</div>
         <a class="m" href="<?= base_url() ?>">Lihat Beranda</a>
         <a class="m" href="<?= base_url('produk') ?>">Katalog Publik</a>
+        <a class="m" href="<?= base_url('tentang') ?>">Tentang Kami</a>
+        <a class="m" href="<?= base_url('galeri') ?>">Galeri</a>
 
         <div class="bawah">
             <div class="akun">

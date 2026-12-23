@@ -115,3 +115,11 @@ dialog .aksi-form{justify-content:flex-end}
   .dua-kolom,.detail,.baris2{grid-template-columns:1fr}
   .atas,.konten{padding-left:16px;padding-right:16px}
 }
+/* ---- galeri & lightbox ---- */
+.galeri{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.foto{margin:0;background:#fff;border-radius:var(--r);box-shadow:0 1px 3px #0002;overflow:hidden;cursor:zoom-in}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .2s}
+.foto:hover img{transform:scale(1.04)}
+.foto figcaption{padding:9px 12px;font-weight:600;font-size:.92rem}
+.dlg-foto{max-width:min(900px,calc(100% - 24px))}
+.dlg-foto img{width:100%;max-height:70vh;object-fit:contain;border-radius:8px;background:#eef0f7}

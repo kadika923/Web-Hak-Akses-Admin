@@ -1,4 +1,4 @@
-# Katalog Produk Kampus — Tugas UAS Pemrograman Web (CodeIgniter 4)
+# Merch Kampus: Toko Merchandise Kampus — Tugas UAS Pemrograman Web (CodeIgniter 4)
 
 ## Cara menjalankan (XAMPP)
 1. Timpa folder `C:\xampp\htdocs\tugas4` dengan isi proyek ini. Start **Apache** dan **MySQL**.
@@ -30,7 +30,7 @@
 | CRUD semua produk, kategori | – | – | ✓ | ✓ |
 | CRUD pengguna (akun *user*) | – | – | ✓ | ✓ |
 | Edit/hapus akun admin lain, ubah role | – | – | – | ✓ |
-| Pengaturan website | – | – | ✓ | ✓ |
+| Pengaturan website | – | – | – | ✓ |
 
 ## Aturan "Admin Kampus" (paten)
 Akun dengan kolom `users.is_super = 1`. Admin lain (Budi, Dika) **tidak bisa**

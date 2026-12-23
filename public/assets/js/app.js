@@ -58,6 +58,21 @@
     });
   }
 
+  // ---- Lightbox galeri ----
+  var df = document.getElementById('dlg-foto');
+  if (df && typeof df.showModal === 'function') {
+    document.querySelectorAll('.foto').forEach(function (el) {
+      el.addEventListener('click', function () {
+        document.getElementById('dlg-foto-img').src = el.getAttribute('data-foto');
+        document.getElementById('dlg-foto-judul').textContent = el.getAttribute('data-judul');
+        document.getElementById('dlg-foto-ket').textContent = el.getAttribute('data-ket') || '';
+        df.showModal();
+      });
+    });
+    document.getElementById('dlg-foto-tutup').addEventListener('click', function () { df.close(); });
+    df.addEventListener('click', function (e) { if (e.target === df) df.close(); });
+  }
+
   // ---- Menu samping (mobile) ----
   var tm = document.getElementById('tombol-menu'), sisi = document.getElementById('sisi');
   if (tm && sisi) tm.addEventListener('click', function () { sisi.classList.toggle('buka'); });

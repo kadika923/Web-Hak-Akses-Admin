@@ -1,8 +1,8 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('judul') ?>Produk<?= $this->endSection() ?>
 <?= $this->section('isi') ?>
-<h1>Katalog Produk</h1>
-<p class="muted">Semua pengunjung dapat melihat katalog ini tanpa login.</p>
+<h1>Koleksi Merchandise</h1>
+<p class="muted">Semua pengunjung dapat melihat koleksi ini tanpa login.</p>
 
 <form class="filter" method="get" action="<?= base_url('produk') ?>">
     <input type="search" name="q" value="<?= esc($q, 'attr') ?>" placeholder="Cari nama atau deskripsi produk...">

@@ -16,14 +16,14 @@ class BuatPengaturan extends Migration
         $this->forge->createTable('pengaturan');
 
         $this->db->table('pengaturan')->insertBatch([
-            ['kunci' => 'nama_situs',        'nilai' => 'Katalog Produk Kampus'],
-            ['kunci' => 'tagline',           'nilai' => 'Etalase produk karya mahasiswa dan civitas kampus'],
-            ['kunci' => 'hero_judul',        'nilai' => 'Temukan produk terbaik dari kampus kita'],
-            ['kunci' => 'hero_teks',         'nilai' => 'Jelajahi katalog tanpa perlu akun. Daftar gratis untuk memajang produk Anda sendiri.'],
+            ['kunci' => 'nama_situs',        'nilai' => 'Merch Kampus'],
+            ['kunci' => 'tagline',           'nilai' => 'Toko merchandise resmi dan karya kreatif civitas kampus'],
+            ['kunci' => 'hero_judul',        'nilai' => 'Bawa pulang kebanggaan kampusmu'],
+            ['kunci' => 'hero_teks',         'nilai' => 'Kaos, hoodie, tote bag, tumbler, dan banyak lagi. Lihat koleksinya tanpa perlu akun, atau daftar untuk menjual merchandise buatanmu sendiri.'],
             ['kunci' => 'email_kontak',      'nilai' => 'admin@kampus.test'],
             ['kunci' => 'telepon',           'nilai' => '0812-3456-7890'],
             ['kunci' => 'alamat',            'nilai' => 'Gedung Rektorat Lt. 1, Kampus Utama'],
-            ['kunci' => 'footer',            'nilai' => '© Katalog Produk Kampus. Tugas UAS Pemrograman Web.'],
+            ['kunci' => 'footer',            'nilai' => '© Merch Kampus. Tugas UAS Pemrograman Web.'],
             ['kunci' => 'registrasi_dibuka', 'nilai' => '1'],
         ]);
     }

@@ -17,6 +17,16 @@
     <label for="hero_teks">Teks pengantar</label>
     <textarea id="hero_teks" name="hero_teks" maxlength="300"><?= esc($f('hero_teks')) ?></textarea>
 
+    <h2 style="margin-top:20px">Halaman Tentang Kami</h2>
+    <label for="tentang_judul">Judul halaman</label>
+    <input id="tentang_judul" name="tentang_judul" value="<?= esc($f('tentang_judul'), 'attr') ?>" required maxlength="100">
+    <label for="tentang_isi">Isi (pisahkan paragraf dengan baris kosong)</label>
+    <textarea id="tentang_isi" name="tentang_isi" maxlength="3000" style="min-height:150px"><?= esc($f('tentang_isi')) ?></textarea>
+    <label for="visi">Visi</label>
+    <textarea id="visi" name="visi" maxlength="500" style="min-height:70px"><?= esc($f('visi')) ?></textarea>
+    <label for="misi">Misi (satu butir per baris)</label>
+    <textarea id="misi" name="misi" maxlength="1000"><?= esc($f('misi')) ?></textarea>
+
     <h2 style="margin-top:20px">Kontak &amp; footer</h2>
     <div class="baris2">
         <div><label for="email_kontak">Email kontak</label>

@@ -15,7 +15,7 @@ class ProdukModel extends Model
     /** Tambahkan nama kategori & nama pemilik. */
     public function denganRelasi(): static
     {
-        return $this->select('produk.*, kategori.nama AS kategori_nama, users.nama AS pemilik')
+        return $this->select('produk.*, kategori.nama AS kategori_nama, users.nama AS pemilik, users.no_hp AS pemilik_hp')
             ->join('kategori', 'kategori.id = produk.kategori_id', 'left')
             ->join('users', 'users.id = produk.user_id', 'left');
     }

@@ -43,6 +43,9 @@
     <a class="btn btn-sekunder" href="<?= base_url('admin/pengguna/tambah') ?>">+ Pengguna</a>
     <a class="btn btn-sekunder" href="<?= base_url('admin/produk/tambah') ?>">+ Produk</a>
     <a class="btn btn-sekunder" href="<?= base_url('admin/kategori/tambah') ?>">+ Kategori</a>
-    <a class="btn btn-sekunder" href="<?= base_url('admin/pengaturan') ?>">Pengaturan website</a>
+    <a class="btn btn-sekunder" href="<?= base_url('admin/galeri/tambah') ?>">+ Foto Galeri</a>
+    <?php if (adalah_super()): ?>
+        <a class="btn btn-sekunder" href="<?= base_url('admin/pengaturan') ?>">Pengaturan website</a>
+    <?php endif; ?>
 </div>
 <?= $this->endSection() ?>

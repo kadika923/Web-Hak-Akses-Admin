@@ -11,10 +11,28 @@ class Pengaturan extends BaseController
     private const KUNCI = [
         'nama_situs', 'tagline', 'hero_judul', 'hero_teks',
         'email_kontak', 'telepon', 'alamat', 'footer',
+        'tentang_judul', 'tentang_isi', 'visi', 'misi',
     ];
+
+    /**
+     * Pengaturan website HANYA untuk Admin Kampus. Admin biasa (mis. Budi, Dika)
+     * ditolak di sini walau mengetik URL-nya langsung.
+     */
+    private function tolak()
+    {
+        if (! adalah_super()) {
+            return redirect()->to('/dashboard')
+                ->with('error', 'Pengaturan website hanya dapat diubah oleh Admin Kampus.');
+        }
+        return null;
+    }
 
     public function index()
     {
+        if ($r = $this->tolak()) {
+            return $r;
+        }
+
         $nilai = [];
         foreach (self::KUNCI as $k) {
             $nilai[$k] = pengaturan($k);
@@ -26,6 +44,10 @@ class Pengaturan extends BaseController
 
     public function update()
     {
+        if ($r = $this->tolak()) {
+            return $r;
+        }
+
         if ($this->request->getPost('aksi') === 'batal') {
             return redirect()->to('/dashboard')->with('info', 'Perubahan pengaturan dibatalkan.');
         }
@@ -39,6 +61,10 @@ class Pengaturan extends BaseController
             'telepon'      => 'permit_empty|max_length[30]',
             'alamat'       => 'permit_empty|max_length[200]',
             'footer'       => 'permit_empty|max_length[200]',
+            'tentang_judul' => 'required|max_length[100]',
+            'tentang_isi'  => 'permit_empty|max_length[3000]',
+            'visi'         => 'permit_empty|max_length[500]',
+            'misi'         => 'permit_empty|max_length[1000]',
         ];
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());

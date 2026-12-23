@@ -9,7 +9,9 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call('UserSeeder');
+        $this->call('PengaturanSeeder');
         $this->call('KategoriSeeder');
         $this->call('ProdukSeeder');
+        $this->call('GaleriSeeder');
     }
 }

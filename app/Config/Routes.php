@@ -8,6 +8,8 @@ use CodeIgniter\Router\RouteCollection;
 // PUBLIK — bisa dilihat siapa saja (tamu)
 // ====================================================================
 $routes->get('/', 'Home::index');
+$routes->get('tentang', 'Halaman::tentang');
+$routes->get('galeri', 'Halaman::galeri');
 $routes->get('produk', 'Produk::index');
 $routes->get('produk/(:num)', 'Produk::detail/$1');
 
@@ -70,6 +72,14 @@ $routes->group('admin', ['filter' => ['auth', 'role:admin']], static function ($
     $routes->get('kategori/(:num)/edit', 'Admin\Kategori::edit/$1');
     $routes->post('kategori/(:num)/update', 'Admin\Kategori::update/$1');
     $routes->post('kategori/(:num)/hapus', 'Admin\Kategori::hapus/$1');
+
+    // CRUD galeri foto
+    $routes->get('galeri', 'Admin\Galeri::index');
+    $routes->get('galeri/tambah', 'Admin\Galeri::tambah');
+    $routes->post('galeri/simpan', 'Admin\Galeri::simpan');
+    $routes->get('galeri/(:num)/edit', 'Admin\Galeri::edit/$1');
+    $routes->post('galeri/(:num)/update', 'Admin\Galeri::update/$1');
+    $routes->post('galeri/(:num)/hapus', 'Admin\Galeri::hapus/$1');
 
     // Pengaturan website
     $routes->get('pengaturan', 'Admin\Pengaturan::index');

@@ -3,16 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= $this->renderSection('judul') ?> - <?= esc(pengaturan('nama_situs', 'Katalog Produk')) ?></title>
+<title><?= $this->renderSection('judul') ?> - <?= esc(pengaturan('nama_situs', 'Merch Kampus')) ?></title>
 <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
 </head>
 <body>
 <?php $uri = service('request')->getUri()->getSegment(1); ?>
 <header class="nav">
     <div class="wadah">
-        <a class="merek" href="<?= base_url() ?>"><?= esc(pengaturan('nama_situs', 'Katalog Produk')) ?></a>
+        <a class="merek" href="<?= base_url() ?>"><?= esc(pengaturan('nama_situs', 'Merch Kampus')) ?></a>
         <a href="<?= base_url() ?>" class="<?= $uri === '' ? 'aktif' : '' ?>">Beranda</a>
+        <a href="<?= base_url('tentang') ?>" class="<?= $uri === 'tentang' ? 'aktif' : '' ?>">Tentang Kami</a>
         <a href="<?= base_url('produk') ?>" class="<?= $uri === 'produk' ? 'aktif' : '' ?>">Produk</a>
+        <a href="<?= base_url('galeri') ?>" class="<?= $uri === 'galeri' ? 'aktif' : '' ?>">Galeri</a>
         <span class="kanan">
             <?php if (sudah_login()): ?>
                 <a href="<?= base_url('dashboard') ?>">Dashboard</a>

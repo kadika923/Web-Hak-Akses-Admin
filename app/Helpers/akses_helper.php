@@ -115,3 +115,20 @@ if (! function_exists('pengaturan')) {
         return $cache[$kunci] ?? $default;
     }
 }
+
+if (! function_exists('nomor_wa')) {
+    /** Ubah nomor HP Indonesia (08xx / +628xx) menjadi format wa.me (628xx). Null bila tidak valid. */
+    function nomor_wa(?string $hp): ?string
+    {
+        $angka = preg_replace('/\D+/', '', (string) $hp);
+        if ($angka === '') {
+            return null;
+        }
+        if (str_starts_with($angka, '0')) {
+            $angka = '62' . substr($angka, 1);
+        } elseif (str_starts_with($angka, '8')) {
+            $angka = '62' . $angka;
+        }
+        return (strlen($angka) >= 10 && strlen($angka) <= 15) ? $angka : null;
+    }
+}

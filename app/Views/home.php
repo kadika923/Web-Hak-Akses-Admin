@@ -4,7 +4,7 @@
 <?= $this->section('hero') ?>
 <section class="hero">
     <div class="wadah">
-        <h1><?= esc(pengaturan('hero_judul', 'Katalog Produk')) ?></h1>
+        <h1><?= esc(pengaturan('hero_judul', 'Merch Kampus')) ?></h1>
         <p><?= esc(pengaturan('hero_teks')) ?></p>
         <div class="aksi">
             <a class="btn" href="<?= base_url('produk') ?>">Lihat Produk</a>
