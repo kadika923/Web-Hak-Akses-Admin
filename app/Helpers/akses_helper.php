@@ -132,3 +132,23 @@ if (! function_exists('nomor_wa')) {
         return (strlen($angka) >= 10 && strlen($angka) <= 15) ? $angka : null;
     }
 }
+
+if (! function_exists('ekstensi_gambar_sah')) {
+    /**
+     * Periksa ISI file (bukan nama/ekstensinya). Mengembalikan 'jpg', 'png', atau 'webp'
+     * bila file benar-benar gambar yang diizinkan, selain itu null.
+     */
+    function ekstensi_gambar_sah(string $path): ?string
+    {
+        $info = @getimagesize($path);
+        if ($info === false) {
+            return null;
+        }
+        return match ($info[2]) {
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_PNG  => 'png',
+            IMAGETYPE_WEBP => 'webp',
+            default        => null,
+        };
+    }
+}

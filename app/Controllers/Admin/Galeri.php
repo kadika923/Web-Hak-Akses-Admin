@@ -24,10 +24,21 @@ class Galeri extends BaseController
         return $file !== null && $file->getError() !== UPLOAD_ERR_NO_FILE;
     }
 
+    /** Periksa isi file upload. Mengembalikan pesan galat, atau null bila gambar sah. */
+    protected function galatGambar(): ?string
+    {
+        $file = $this->request->getFile('gambar');
+        if ($file === null || ekstensi_gambar_sah($file->getTempName()) === null) {
+            return 'File bukan gambar yang valid. Gunakan JPG, PNG, atau WEBP.';
+        }
+        return null;
+    }
+
     protected function simpanFile(): string
     {
         $file = $this->request->getFile('gambar');
-        $nama = $file->getRandomName();
+        // Nama dibuat sendiri; ekstensi diambil dari ISI file, bukan dari nama aslinya
+        $nama = bin2hex(random_bytes(10)) . '.' . ekstensi_gambar_sah($file->getTempName());
         $file->move(FCPATH . 'uploads/galeri', $nama);
         return $nama;
     }
@@ -39,7 +50,7 @@ class Galeri extends BaseController
             'keterangan' => 'permit_empty|max_length[255]',
         ];
         if ($wajibFile || $this->adaFile()) {
-            $rules['gambar'] = 'uploaded[gambar]|is_image[gambar]|mime_in[gambar,image/jpg,image/jpeg,image/png,image/webp]|max_size[gambar,2048]';
+            $rules['gambar'] = 'uploaded[gambar]|max_size[gambar,2048]'; // tipe file diperiksa di galatGambar()
         }
         return $rules;
     }
@@ -69,6 +80,9 @@ class Galeri extends BaseController
         if (! $this->validate($this->aturan(true))) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
+        if ($galat = $this->galatGambar()) {
+            return redirect()->back()->withInput()->with('errors', ['gambar' => $galat]);
+        }
 
         $judul = trim((string) $this->request->getPost('judul'));
         (new GaleriModel())->insert([
@@ -95,6 +109,9 @@ class Galeri extends BaseController
         }
         if (! $this->validate($this->aturan(false))) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+        if ($this->adaFile() && ($galat = $this->galatGambar())) {
+            return redirect()->back()->withInput()->with('errors', ['gambar' => $galat]);
         }
 
         $judul = trim((string) $this->request->getPost('judul'));

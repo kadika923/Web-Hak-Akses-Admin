@@ -37,7 +37,7 @@ class ProdukSaya extends BaseController
             'status'      => 'required|in_list[tampil,draft]',
         ];
         if ($adaFile) {
-            $rules['gambar'] = 'uploaded[gambar]|is_image[gambar]|mime_in[gambar,image/jpg,image/jpeg,image/png,image/webp]|max_size[gambar,2048]';
+            $rules['gambar'] = 'uploaded[gambar]|max_size[gambar,2048]'; // tipe file diperiksa di galatGambar()
         }
         return $rules;
     }
@@ -49,10 +49,21 @@ class ProdukSaya extends BaseController
         if ($file === null || $file->getError() === UPLOAD_ERR_NO_FILE) {
             return null;
         }
-        $nama = $file->getRandomName();
+        // Nama dibuat sendiri; ekstensi diambil dari ISI file, bukan dari nama aslinya
+        $nama = bin2hex(random_bytes(10)) . '.' . ekstensi_gambar_sah($file->getTempName());
         $file->move(FCPATH . 'uploads/produk', $nama);
 
         return $nama;
+    }
+
+    /** Periksa isi file upload. Mengembalikan pesan galat, atau null bila gambar sah. */
+    protected function galatGambar(): ?string
+    {
+        $file = $this->request->getFile('gambar');
+        if ($file === null || ekstensi_gambar_sah($file->getTempName()) === null) {
+            return 'File bukan gambar yang valid. Gunakan JPG, PNG, atau WEBP.';
+        }
+        return null;
     }
 
     protected function adaFileUpload(): bool
@@ -116,6 +127,9 @@ class ProdukSaya extends BaseController
         if (! $this->validate($this->aturanForm($adaFile))) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
+        if ($adaFile && ($galat = $this->galatGambar())) {
+            return redirect()->back()->withInput()->with('errors', ['gambar' => $galat]);
+        }
 
         $data            = $this->dataForm();
         $data['user_id'] = id_login();
@@ -148,6 +162,9 @@ class ProdukSaya extends BaseController
         $adaFile = $this->adaFileUpload();
         if (! $this->validate($this->aturanForm($adaFile))) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+        if ($adaFile && ($galat = $this->galatGambar())) {
+            return redirect()->back()->withInput()->with('errors', ['gambar' => $galat]);
         }
 
         $data = $this->dataForm();
